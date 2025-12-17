@@ -1,4 +1,5 @@
 import { StockMovementForm } from '../stock-movement-form';
+import { logger } from "@/lib/logger";
 
 export default function StockMovementFormExample() {
   // todo: remove mock functionality
@@ -24,7 +25,7 @@ export default function StockMovementFormExample() {
   ];
 
   const handleSubmit = (data: any) => {
-    console.log('Dados da movimentação:', data);
+    logger.info('Dados da movimentação registrados', { context: data });
     alert('Movimentação registrada com sucesso!');
   };
 

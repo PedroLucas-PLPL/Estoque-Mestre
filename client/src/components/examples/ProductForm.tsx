@@ -1,8 +1,9 @@
 import { ProductForm } from '../product-form';
+import { logger } from "@/lib/logger";
 
 export default function ProductFormExample() {
   const handleSubmit = (data: any) => {
-    console.log('Dados do produto:', data);
+    logger.info('Dados do produto registrados', { context: data });
     alert('Produto cadastrado com sucesso!');
   };
 

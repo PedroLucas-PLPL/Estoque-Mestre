@@ -1,0 +1,9 @@
+/* TEAM */
+Developer: Copilot
+Site: https://github.com/features/copilot
+Location: Global
+
+/* SITE */
+Standards: HTML5, CSS3, TypeScript
+Components: React, Vite, Express, DrizzleORM, TailwindCSS
+Software: VS Code, Node.js, PostgreSQL

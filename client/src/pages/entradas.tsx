@@ -1,4 +1,5 @@
 import { StockMovementForm } from "@/components/stock-movement-form";
+import { logger } from "@/lib/logger";
 import { RecentMovements } from "@/components/recent-movements";
 
 export default function Entradas() {
@@ -53,7 +54,7 @@ export default function Entradas() {
   ];
 
   const handleSubmit = (data: any) => {
-    console.log('Entrada registrada:', data);
+    logger.info('Entrada registrada', { context: data });
     // todo: implement real API call
   };
 

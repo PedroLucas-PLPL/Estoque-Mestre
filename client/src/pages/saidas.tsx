@@ -1,4 +1,5 @@
 import { StockMovementForm } from "@/components/stock-movement-form";
+import { logger } from "@/lib/logger";
 import { RecentMovements } from "@/components/recent-movements";
 
 export default function Saidas() {
@@ -52,7 +53,7 @@ export default function Saidas() {
   ];
 
   const handleSubmit = (data: any) => {
-    console.log('Saída registrada:', data);
+    logger.info('Saída registrada', { context: data });
     // todo: implement real API call
   };
 

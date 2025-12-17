@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { logger } from "@/lib/logger";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -65,7 +66,7 @@ export default function Relatorios() {
   };
 
   const handleFilterReport = () => {
-    console.log('Filtrando relatório:', { startDate, endDate });
+    logger.info('Filtrando relatório', { context: { startDate, endDate } });
     // todo: implement real filter functionality
   };
 

@@ -22,6 +22,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, TrendingDown, Save } from "lucide-react";
 import { format } from "date-fns";
+import { logger } from "@/lib/logger";
 
 const movementSchema = z.object({
   produtoId: z.string().min(1, "Produto é obrigatório"),
@@ -65,7 +66,7 @@ export function StockMovementForm({ onSubmit, products, type }: StockMovementFor
   const selectedProduct = products.find(p => p.id === selectedProductId);
 
   const handleSubmit = (data: MovementFormData) => {
-    console.log('Movimentação submetida:', data);
+    logger.info('Movimentação submetida', { context: data });
     onSubmit(data);
   };
 

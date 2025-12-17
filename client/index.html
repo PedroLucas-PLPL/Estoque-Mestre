@@ -1,18 +1,78 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" dir="ltr">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta charset="UTF-8">
+    <!-- Character encoding and rendering -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Primary meta tags -->
     <title>Sistema de Controle de Estoque</title>
     <meta name="description" content="Sistema completo para controle de estoque com cadastro de produtos, controle de entradas e saídas, relatórios e alertas de estoque mínimo">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <!-- Removed unsupported theme-color meta tags for Firefox and Opera -->
+    <meta name="msapplication-navbutton-color" content="#18181B">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Security -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sistema de Controle de Estoque">
+    <meta property="og:description" content="Sistema completo para controle de estoque com cadastro de produtos, controle de entradas e saídas, relatórios e alertas de estoque mínimo">
+    <meta property="og:site_name" content="EstoqueMestre">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Sistema de Controle de Estoque">
+    <meta name="twitter:description" content="Sistema completo para controle de estoque com cadastro de produtos, controle de entradas e saídas, relatórios e alertas de estoque mínimo">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    
+    <!-- PWA -->
+    <!-- PWA -->
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EstoqueMestre">
+    
+    <!-- Base URL -->
+    <base href="/">
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#18181B">
+    <meta name="msapplication-TileColor" content="#18181B">
+    <meta name="msapplication-config" content="/browserconfig.xml">
+    
+    <!-- Analytics (privacy-focused) -->
+    <script defer data-domain="estoquemestre.app" src="https://plausible.io/js/script.js"></script>
   </head>
-  <body>
-    <div id="root"></div>
+  <body class="antialiased">
+    <div id="root" role="main"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <!-- This is a replit script which adds a banner on the top of the page when opened in development mode outside the replit environment -->
-    <script type="text/javascript" src="https://replit.com/public/js/replit-dev-banner.js"></script>
+    <noscript>
+      <div class="noscript-message">
+        <h1>JavaScript Necessário</h1>
+        <p>Este aplicativo requer JavaScript para funcionar. Por favor, habilite JavaScript no seu navegador e recarregue a página.</p>
+      </div>
+    </noscript>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(registration => {
+            console.log('Service Worker registered:', registration);
+          }).catch(error => {
+            console.error('Service Worker registration failed:', error);
+          });
+        });
+      }
+    </script>
   </body>
 </html>
